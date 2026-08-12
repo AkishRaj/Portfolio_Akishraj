@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-color: #39FF88;
+  --accent-rgb: 57, 255, 136;
+  --accent-cyber: #39FF88;
+  --accent-web: #5B5CFB;
+  --bg-dark: #0A0A0A;
+  --text-main: #F5F5F0;
+  --ease-edit: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* Grid overlay background */
+.bg-cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-terminal-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Scanline effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 10;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Custom Signal Cursor Styles */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, input, textarea, [data-cursor] {
+    cursor: none;
+  }
+}
+
+.signal-cursor-pill {
+  border-radius: 9999px;
+  mix-blend-mode: difference;
+}
+
+/* Hard wipe video transitions */
+.wipe-in-top {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.wipe-out-top {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+
+/* Accent glow helper */
+.glow-cyber {
+  box-shadow: 0 0 25px -5px rgba(57, 255, 136, 0.3);
+}
+
+.glow-web {
+  box-shadow: 0 0 25px -5px rgba(91, 92, 251, 0.3);
+}
+
+/* Text stroke for massive display headers */
+.text-stroke-thin {
+  -webkit-text-stroke: 1px rgba(245, 245, 240, 0.2);
+  color: transparent;
+}
+.text-stroke-accent {
+  -webkit-text-stroke: 1px var(--accent-color);
+  color: transparent;
+}
+
+/* CRT Screen flicker */
+@keyframes crtFlicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+.crt-flicker {
+  animation: crtFlicker 0.15s infinite;
+}
+
+/* Reduced motion accessibility rules */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .signal-cursor {
+    display: none !important;
+  }
+  body {
+    cursor: auto !important;
+  }
+}
